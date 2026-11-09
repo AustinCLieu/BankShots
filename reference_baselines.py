@@ -1,6 +1,6 @@
 """Non-learned reference points for the shot-prediction task.
 
-direct_line_of_sight : predict HIT iff the bullet would hit the enemy with 0 bounces
+direct_line_of_sight : predict HIT if and only if the bullet would hit the enemy with 0 bounces
                        (i.e. ignore all bouncing). Perfect when B = 0; anything a learned model
                        gains above it for B >= 1 must come from reasoning about bounces.
 chance               : balanced accuracy 0.5 (every split is exactly half hits).
