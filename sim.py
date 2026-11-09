@@ -62,3 +62,69 @@ def sample_free_point(rng, walls, avoid=None, min_sep=0.2, tries=1000):
             continue
         return p
     return None
+
+def _cross(a, b):
+    """2D cross product (a scalar): a.x*b.y - a.y*b.x. Works on whole arrays at once."""
+    return a[..., 0] * b[..., 1] - a[..., 1] * b[..., 0]
+
+
+def trace(walls, origin, angles, enemy, max_bounces, radius=ENEMY_RADIUS):
+    """Trace bullets fired from `origin` at each angle in `angles` (N,).
+
+    Returns
+      hit        (N,) bool   -- whether the bullet hits the enemy before dying
+      hit_bounce (N,) int    -- number of bounces before the hit (-1 if miss)
+      points     (N, max_bounces+2, 2) -- path vertices: origin, bounce points, end point
+      n_points   (N,) int    -- number of valid vertices in `points`
+    """
+    N = len(angles)
+    p = np.repeat(origin[None, :].astype(np.float64), N, axis=0)   # current position of each bullet
+    d = np.stack([np.cos(angles), np.sin(angles)], axis=1)          # current direction (unit vector)
+    a, e = walls[:, :2], walls[:, 2:] - walls[:, :2]                # wall start point, wall vector
+    normals = np.stack([-e[:, 1], e[:, 0]], 1)                      # perpendicular to each wall
+    normals /= np.linalg.norm(normals, axis=1, keepdims=True)
+
+    hit = np.zeros(N, bool)
+    hit_bounce = -np.ones(N, int)
+    alive = np.ones(N, bool)
+    points = np.zeros((N, max_bounces + 2, 2))
+    points[:, 0] = p
+    n_points = np.ones(N, int)
+
+    for k in range(max_bounces + 1):
+        # 1) nearest wall along each bullet's current direction
+        ap = a[None, :, :] - p[:, None, :]                          # (N,W,2)
+        denom = _cross(d[:, None, :], e[None, :, :])                # (N,W)
+        safe = np.where(np.abs(denom) < 1e-12, np.nan, denom)       # parallel -> no hit
+        t = _cross(ap, e[None, :, :]) / safe                        # distance along bullet
+        s = _cross(ap, d[:, None, :]) / safe                        # position along wall (0..1)
+        valid = (t > 1e-7) & (s >= -1e-9) & (s <= 1 + 1e-9)
+        t = np.where(valid, t, np.inf)
+        widx = np.argmin(t, axis=1)                                 # which wall is hit first
+        tw = t[np.arange(N), widx]                                  # how far away it is
+
+        # 2) does this straight segment pass through the enemy circle before reaching that wall?
+        oc = p - enemy[None, :]
+        bq = (oc * d).sum(1)
+        cq = (oc * oc).sum(1) - radius ** 2
+        disc = bq ** 2 - cq
+        tc = -bq - np.sqrt(np.maximum(disc, 0))
+        tc = np.where(cq < 0, 0.0, tc)                              # started inside circle
+        enemy_hit = alive & (disc >= 0) & (tc >= 0) & (tc < tw)
+
+        hit[enemy_hit] = True
+        hit_bounce[enemy_hit] = k
+        end = p + np.where(enemy_hit[:, None], tc[:, None], tw[:, None]) * d
+        idx = np.where(alive)[0]
+        points[idx, n_points[idx]] = end[idx]
+        n_points[idx] += 1
+        alive &= ~enemy_hit
+        if k == max_bounces:
+            break
+
+        # 3) reflect surviving bullets off the wall: d' = d - 2 (d.n) n
+        n = normals[widx]
+        d_new = d - 2 * (d * n).sum(1, keepdims=True) * n
+        p = np.where(alive[:, None], p + tw[:, None] * d + 1e-7 * d_new, p)
+        d = np.where(alive[:, None], d_new, d)
+    return hit, hit_bounce, points, n_points
