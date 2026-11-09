@@ -110,3 +110,65 @@ def build_transformer(dim=64, n_layers=4, n_heads=4):
         x = layers.LayerNormalization()(x + f)
     h = layers.Dense(128, activation="relu")(x[:, 0])
     return keras.Model({"walls": walls, "wmask": wmask, "query": query}, heads(h), name="transformer")
+
+# ----------------------------------------------------------------------------- eval
+def predict(model, ds):
+    """Run the model over a dataset; return hit predictions (0/1) and bounce-class predictions."""
+    out = model.predict(ds, verbose=0)
+    return (out["hit"][:, 0] > 0).astype(int), out["bounce"].argmax(1)
+
+
+def balanced_acc(y, p):
+    """Average of hit recall and miss recall. 0.5 = chance, 1.0 = perfect."""
+    y, p = np.asarray(y), np.asarray(p)
+    return 0.5 * ((p[y == 1] == 1).mean() + (p[y == 0] == 0).mean())
+
+
+def evaluate(d, ph, pb):
+    B = d["B"][d["scene"]]
+    r = {"balanced_acc": balanced_acc(d["hit"], ph), "n": int(len(ph)),
+         "bounce_class_acc_on_hits": float((pb[d["hit"] == 1] == d["bclass"][d["hit"] == 1]).mean()),
+         "by_B": {}, "hit_recall_by_hit_bounce": {}}
+    for b in sorted(set(B.tolist())):                      # accuracy for each bounce limit
+        m = B == b
+        r["by_B"][int(b)] = balanced_acc(d["hit"][m], ph[m])
+    for k in sorted(set(d["hit_bounce"][d["hit"] == 1].tolist())):   # % of k-bounce hits caught
+        m = d["hit_bounce"] == k
+        r["hit_recall_by_hit_bounce"][int(k)] = float((ph[m] == 1).mean())
+    return r
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--model", choices=["cnn", "transformer"], required=True)
+    ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--epochs", type=int, default=12)
+    args = ap.parse_args()
+    os.makedirs("results", exist_ok=True)
+    keras.utils.set_random_seed(args.seed)
+    data = {s: load(s) for s in SPLITS}
+    model = build_cnn() if args.model == "cnn" else build_transformer()
+    model.compile(optimizer=keras.optimizers.Adam(1e-3),
+                  loss={"hit": keras.losses.BinaryCrossentropy(from_logits=True),
+                        "bounce": keras.losses.SparseCategoricalCrossentropy(from_logits=True)},
+                  loss_weights={"hit": 1.0, "bounce": 0.5})
+    print(model.name, "params:", model.count_params())
+    tr = make_dataset(data["train"], args.model, shuffle=True, seed=args.seed)
+    val = make_dataset(data["val"], args.model)
+    best, best_w, hist = -1, None, []
+    for ep in range(args.epochs):
+        t0 = time.time()
+        h = model.fit(tr, epochs=1, verbose=0)
+        ph, _ = predict(model, val)
+        va = balanced_acc(data["val"]["hit"], ph)
+        hist.append({"epoch": ep + 1, "train_loss": float(h.history["loss"][0]), "val_balanced_acc": va})
+        print(f"epoch {ep+1:2d} loss {h.history['loss'][0]:.4f} val_bal_acc {va:.4f} ({time.time()-t0:.0f}s)", flush=True)
+        if va > best:
+            best, best_w = va, model.get_weights()
+    model.set_weights(best_w)
+    results = {"model": args.model, "seed": args.seed, "params": int(model.count_params()), "history": hist}
+    for s in SPLITS:
+        ph, pb = predict(model, make_dataset(data[s], args.model))
+        results[s] = evaluate(data[s], ph, pb)
+        print(s, json.dumps({k: results[s][k] for k in ["balanced_acc", "by_B"]}))
+    json.dump(results, open(f"results/{args.model}_seed{args.seed}.json", "w"), indent=1)
