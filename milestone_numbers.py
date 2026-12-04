@@ -1,8 +1,8 @@
 """Print every number quoted in the milestone's Partial Results text."""
 import json
 
-c = json.load(open("results/cnn_seed0.json"))
-t = json.load(open("results/transformer_seed0.json"))
+c = json.load(open("results/milestone/cnn_seed0.json"))
+t = json.load(open("results/milestone/transformer_seed0.json"))
 r = json.load(open("results/reference_line_of_sight.json"))
 f = lambda x: f"{x:.3f}"
 

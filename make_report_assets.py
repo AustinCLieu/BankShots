@@ -5,7 +5,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 os.makedirs("figs", exist_ok=True)
-R = {m: json.load(open(f"results/{m}_seed0.json")) for m in ["cnn", "transformer"]}
+R = {m: json.load(open(f"results/milestone/{m}_seed0.json")) for m in ["cnn", "transformer"]}
 REF = json.load(open("results/reference_line_of_sight.json"))
 INK, MUTED, GRID = "#0b0b0b", "#52514e", "#e6e5e0"
 SERIES = [("transformer", "Transformer (wall coordinates)", "#2a78d6", "o"),
