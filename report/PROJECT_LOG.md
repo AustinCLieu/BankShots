@@ -1,7 +1,7 @@
 # Bank Shots — project log (Bill's laptop)
 
 Running record of what was done, why, and every fact the final report and poster will need.
-Written to be handed to Claude later to draft the factual parts of the report.
+Source material for writing the factual parts of the report.
 Facts are stated as facts; anything unconfirmed is marked **(hypothesis)** or **(to check)**.
 
 ---
@@ -167,7 +167,7 @@ All entries are in `report/references.bib`, each verified against its publisher 
   direction (angle visible in the image as well as given as cos θ, sin θ).
 - Four blocks of 3×3 conv, batch norm, ReLU, max pool with 32/64/64/128 filters.
 - Flatten, not global average pooling, because the answer depends on where things are.
-- Concatenate with (cos θ, sin θ, B/4), then dense 256, 256, 128.
+- Dense 256, then concatenate with (cos θ, sin θ, B/4), then dense 256 and 128 (checked against `train.py`).
 
 **Transformer**
 - Tokens: each wall's 4 endpoint coordinates embedded to 64 dims; one query token from shooter, enemy, cos θ, sin θ, B/4.
@@ -300,6 +300,40 @@ file would otherwise overwrite them. They stay as the cross-machine comparison.
 | Time | Run | Result file | Notes |
 |---|---|---|---|
 | Dec 3 | 2-epoch timing of both baselines (not saved) | – | see timing below |
+| Dec 3 | base: cnn seeds 0, 1, 2 (12 ep) | `results/cnn_seed{0,1,2}.json` | 25.7 / 22.3 / 22.4 min; best epochs 10 / 12 / 8 |
+| Dec 3 | base: transformer seeds 0, 1, 2 (15 ep) | `results/transformer_seed{0,1,2}.json` | 3.7 / 3.8 / 3.7 min |
+
+**Baseline final (3 seeds each, Bill's laptop; mean ± sample std, ddof=1). Facts only:**
+
+| | Train | Test | More bounces | New angles |
+|---|---|---|---|---|
+| Ignore bounces | – | 0.724 | 0.560 | 0.698 |
+| CNN | 0.887 ± 0.008 | 0.852 ± 0.005 | 0.663 ± 0.004 | 0.739 ± 0.068 |
+| Transformer | 0.850 ± 0.004 | 0.847 ± 0.003 | 0.682 ± 0.008 | 0.808 ± 0.003 |
+
+By B — Test B=0/1/2: CNN 0.967/0.869/0.754, transformer 0.978/0.858/0.743. More bounces B=3/4: CNN
+0.695/0.629, transformer 0.703/0.659. New angles B=0/1/2: CNN 0.833 ± 0.128 / 0.762 ± 0.071 / 0.669 ± 0.032,
+transformer 0.981 ± 0.002 / 0.830 ± 0.008 / 0.693 ± 0.002.
+
+- Test gap CNN − transformer = 0.005, about the size of one seed's std: not distinguishable.
+- Train − test: CNN 0.035, transformer 0.003 (milestone: 0.031 and 0.002).
+- 2-bounce hits caught on the training split: CNN 0.675 ± 0.050, transformer 0.610 ± 0.055.
+- New angles: transformer 0.808 ± 0.003 vs CNN 0.739 ± 0.068. The transformer is consistent across seeds; the CNN
+  ranges 0.661–0.784, with the largest spread on direct shots (B=0).
+- More bounces: CNN's **hit recall** varies hugely by seed (3-bounce hits caught: 0.41 / 0.73 / 0.78; 4-bounce:
+  0.37 / 0.74 / 0.82), yet its **balanced accuracy** there is stable (0.663 ± 0.004). So seeds differ in how often they
+  say "hit" at B=3,4 (trading hit recall for miss recall), not in overall discrimination **(interpretation to check:
+  compare miss recall per seed)**. The transformer's hit recall at B=3,4 is stable (0.567 ± 0.011, 0.531 ± 0.017).
+- Bounce-class accuracy on test hits: CNN 0.772 ± 0.021, transformer 0.777 ± 0.041.
+
+**Interim observation (CNN, 3 seeds, Bill's laptop), facts only:**
+- Test 0.847 / 0.856 / 0.853 and more_bounces 0.664 / 0.666 / 0.659: seeds agree within ~0.01.
+- New angles 0.773 / **0.661** / 0.784: seed 1 is ~0.11–0.12 lower. The spread is largest on direct shots
+  (new_angles B=0: mean 0.833 ± 0.128) — i.e. the CNN's out-of-distribution score depends strongly on the seed,
+  while its in-distribution score does not.
+- Seed-0 CNN here vs. Austin's milestone seed 0: test 0.847 vs 0.854, more_bounces 0.664 vs 0.684,
+  new_angles 0.773 vs 0.756 (same code, data, seed; different machine/library versions).
+- Seed-0 transformer here vs. milestone: test 0.844 vs 0.849, more_bounces 0.677 vs 0.675, new_angles 0.809 vs 0.809.
 
 **Timing (Dec 3, 2 epochs each, seed 0, baseline settings, nothing saved):**
 
@@ -349,3 +383,19 @@ squares, ignore-bounces reference dashed grey, chance dotted; markers/hatches so
 
 Already committed: Fig 1, Fig 7 (and the milestone `acc_vs_bounces`, `sample_paths*`, `results_table.tex`).
 The others are committed as soon as the runs that feed them finish.
+
+**Fig 6 (qualitative) scene selection, seed-0 weights, first 40 scenes of each split, by rule:**
+- Success: `test` scene 5 (grid, B=1): CNN 0.945, transformer 0.946 balanced accuracy over 1440 shots.
+- Failure: `new_angles` scene 4 (B=2): CNN 0.534, transformer 0.547.
+- Observation from the figure (to verify before claiming): in the failure scene, both models' false alarms
+  fan out toward the enemy where an angled wall blocks the direct line, and most missed hits are multi-bounce
+  paths off the angled walls / boundary.
+
+## 7. Final results (Dec 3, evening)
+
+All 10 ablation runs (A, B, D, E, C1, C1b, C2; seed 0) finished in 145.5 min with no failures. C2 took 40.1 min, so it
+was not cut short. Every number, and the two readings of each ablation, are in `report/RESULTS_NOTES.md`.
+Group DE (path head + Fourier) was not run because E hurt new angles. Seeds 1 and 2 for A, B, D and E were started
+at 9:10 PM (`run_all.py E B D A --seeds 1 2`, about 2 h 45 min). C stays single-seed.
+Seeds 1 and 2 finished at 11:53 PM (165 min, no failures). Summary, figures and tables were regenerated from all
+30 runs; `report/RESULTS_NOTES.md` now holds the 3-seed numbers.

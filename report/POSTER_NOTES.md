@@ -26,8 +26,13 @@ interpretation and takeaways are the team's to write (marked TODO(team)).
 
 ## Headline numbers
 
-TODO: filled from `results/summary.json` once all runs finish (3–4 numbers: in-distribution accuracy,
-more-bounces accuracy, new-angles accuracy, and the clearest ablation effect).
+From `results/summary.json` (3 seeds, mean ± std; balanced accuracy, chance 0.5). Which to show is TODO(team).
+
+- In distribution (grid, B ≤ 2): CNN 0.852 ± 0.005, transformer 0.847 ± 0.003 (tied); ignore-bounces reference 0.724.
+- More bounces (B = 3, 4): CNN 0.663, transformer 0.682; reference 0.560. Training on B = 3, 4 (A) only reaches 0.69.
+- New wall angles: transformer 0.808 ± 0.003 vs CNN 0.739 ± 0.068; reference 0.698.
+- Clearest ablation effects: mixed-wall training (B) lifts the CNN on new angles to 0.815 ± 0.005; Fourier features (E)
+  drop the transformer on new angles to 0.726 ± 0.019.
 
 ## Likely questions and answers (from the design decisions)
 
