@@ -1,0 +1,196 @@
+{
+ "model": "transformer",
+ "seed": 1,
+ "tag": "mixed",
+ "params": 143943,
+ "train_split": "train_mixed",
+ "val_split": "val_mixed",
+ "epochs": 15,
+ "lr": 0.001,
+ "best_epoch": 15,
+ "train_seconds": 215.5,
+ "arch": {
+  "dim": 64,
+  "layers": 4,
+  "heads": 4,
+  "fourier": 0
+ },
+ "aux_points": false,
+ "aux_weight": null,
+ "env": {
+  "hostname": "arch",
+  "os": "Linux-7.3.4-arch1-2-x86_64-with-glibc2.44",
+  "python": "3.12.16",
+  "tensorflow": "2.22.0",
+  "keras": "3.16.0",
+  "numpy": "2.5.5"
+ },
+ "history": [
+  {
+   "epoch": 1,
+   "train_loss": 1.0384817123413086,
+   "val_balanced_acc": 0.7622691292875989,
+   "seconds": 18.2
+  },
+  {
+   "epoch": 2,
+   "train_loss": 0.7765999436378479,
+   "val_balanced_acc": 0.7845646437994723,
+   "seconds": 13.8
+  },
+  {
+   "epoch": 3,
+   "train_loss": 0.7083917856216431,
+   "val_balanced_acc": 0.808179419525066,
+   "seconds": 13.7
+  },
+  {
+   "epoch": 4,
+   "train_loss": 0.6772204041481018,
+   "val_balanced_acc": 0.8151715039577836,
+   "seconds": 14.0
+  },
+  {
+   "epoch": 5,
+   "train_loss": 0.6623611450195312,
+   "val_balanced_acc": 0.8245382585751979,
+   "seconds": 13.8
+  },
+  {
+   "epoch": 6,
+   "train_loss": 0.6386126279830933,
+   "val_balanced_acc": 0.8299472295514512,
+   "seconds": 13.7
+  },
+  {
+   "epoch": 7,
+   "train_loss": 0.6314254403114319,
+   "val_balanced_acc": 0.8254617414248021,
+   "seconds": 13.8
+  },
+  {
+   "epoch": 8,
+   "train_loss": 0.6178374886512756,
+   "val_balanced_acc": 0.8263852242744063,
+   "seconds": 13.7
+  },
+  {
+   "epoch": 9,
+   "train_loss": 0.6056771278381348,
+   "val_balanced_acc": 0.816754617414248,
+   "seconds": 13.8
+  },
+  {
+   "epoch": 10,
+   "train_loss": 0.5995736718177795,
+   "val_balanced_acc": 0.8313984168865436,
+   "seconds": 13.8
+  },
+  {
+   "epoch": 11,
+   "train_loss": 0.5929538011550903,
+   "val_balanced_acc": 0.8236147757255936,
+   "seconds": 13.8
+  },
+  {
+   "epoch": 12,
+   "train_loss": 0.5850855708122253,
+   "val_balanced_acc": 0.8306068601583113,
+   "seconds": 14.7
+  },
+  {
+   "epoch": 13,
+   "train_loss": 0.5827221274375916,
+   "val_balanced_acc": 0.8312664907651715,
+   "seconds": 15.4
+  },
+  {
+   "epoch": 14,
+   "train_loss": 0.5744296908378601,
+   "val_balanced_acc": 0.8361477572559367,
+   "seconds": 14.5
+  },
+  {
+   "epoch": 15,
+   "train_loss": 0.5664623975753784,
+   "val_balanced_acc": 0.8382585751978892,
+   "seconds": 14.8
+  }
+ ],
+ "train_mixed": {
+  "balanced_acc": 0.8477319504958434,
+  "n": 74822,
+  "bounce_class_acc_on_hits": 0.7731415893721099,
+  "by_B": {
+   "0": 0.9797736441057822,
+   "1": 0.8736921369689283,
+   "2": 0.7528511120912356
+  },
+  "hit_recall_by_hit_bounce": {
+   "0": 0.988397718434016,
+   "1": 0.8442788495020545,
+   "2": 0.5885362014690452
+  }
+ },
+ "val_mixed": {
+  "balanced_acc": 0.8382585751978892,
+  "n": 7580,
+  "bounce_class_acc_on_hits": 0.7614775725593668,
+  "by_B": {
+   "0": 0.9749466950959489,
+   "1": 0.8531775018261505,
+   "2": 0.7380310182063385
+  },
+  "hit_recall_by_hit_bounce": {
+   "0": 0.9867758186397985,
+   "1": 0.814595660749507,
+   "2": 0.5712187958883994
+  }
+ },
+ "test": {
+  "balanced_acc": 0.848894783377542,
+  "n": 11310,
+  "bounce_class_acc_on_hits": 0.7840848806366048,
+  "by_B": {
+   "0": 0.9758339006126617,
+   "1": 0.8589132507149666,
+   "2": 0.7495210727969348
+  },
+  "hit_recall_by_hit_bounce": {
+   "0": 0.9889328063241106,
+   "1": 0.8564727954971857,
+   "2": 0.6102719033232629
+  }
+ },
+ "more_bounces": {
+  "balanced_acc": 0.6659516045992793,
+  "n": 11654,
+  "bounce_class_acc_on_hits": 0.28350780847777585,
+  "by_B": {
+   "3": 0.6867330016583748,
+   "4": 0.6436699857752489
+  },
+  "hit_recall_by_hit_bounce": {
+   "0": 0.9856115107913669,
+   "1": 0.910874897792314,
+   "2": 0.6938911022576362,
+   "3": 0.5853080568720379,
+   "4": 0.6083916083916084
+  }
+ },
+ "new_angles": {
+  "balanced_acc": 0.8363100553670297,
+  "n": 11198,
+  "bounce_class_acc_on_hits": 0.7719235577781747,
+  "by_B": {
+   "0": 0.9724560061208876,
+   "1": 0.8657908294693457,
+   "2": 0.736282433007231
+  },
+  "hit_recall_by_hit_bounce": {
+   "0": 0.9882830103650293,
+   "1": 0.8274111675126904,
+   "2": 0.5952184666117065
+  }
+ }
+}

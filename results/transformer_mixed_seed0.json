@@ -1,0 +1,196 @@
+{
+ "model": "transformer",
+ "seed": 0,
+ "tag": "mixed",
+ "params": 143943,
+ "train_split": "train_mixed",
+ "val_split": "val_mixed",
+ "epochs": 15,
+ "lr": 0.001,
+ "best_epoch": 15,
+ "train_seconds": 214.2,
+ "arch": {
+  "dim": 64,
+  "layers": 4,
+  "heads": 4,
+  "fourier": 0
+ },
+ "aux_points": false,
+ "aux_weight": null,
+ "env": {
+  "hostname": "arch",
+  "os": "Linux-7.3.4-arch1-2-x86_64-with-glibc2.44",
+  "python": "3.12.16",
+  "tensorflow": "2.22.0",
+  "keras": "3.16.0",
+  "numpy": "2.5.5"
+ },
+ "history": [
+  {
+   "epoch": 1,
+   "train_loss": 0.9754611253738403,
+   "val_balanced_acc": 0.7675461741424803,
+   "seconds": 19.0
+  },
+  {
+   "epoch": 2,
+   "train_loss": 0.7453112602233887,
+   "val_balanced_acc": 0.8003957783641161,
+   "seconds": 14.0
+  },
+  {
+   "epoch": 3,
+   "train_loss": 0.6967397332191467,
+   "val_balanced_acc": 0.8100263852242744,
+   "seconds": 13.8
+  },
+  {
+   "epoch": 4,
+   "train_loss": 0.6699313521385193,
+   "val_balanced_acc": 0.8094986807387863,
+   "seconds": 13.9
+  },
+  {
+   "epoch": 5,
+   "train_loss": 0.6568542718887329,
+   "val_balanced_acc": 0.817018469656992,
+   "seconds": 14.0
+  },
+  {
+   "epoch": 6,
+   "train_loss": 0.6424291729927063,
+   "val_balanced_acc": 0.8197889182058047,
+   "seconds": 14.0
+  },
+  {
+   "epoch": 7,
+   "train_loss": 0.6242799758911133,
+   "val_balanced_acc": 0.8263852242744063,
+   "seconds": 14.0
+  },
+  {
+   "epoch": 8,
+   "train_loss": 0.6182752847671509,
+   "val_balanced_acc": 0.8312664907651715,
+   "seconds": 13.8
+  },
+  {
+   "epoch": 9,
+   "train_loss": 0.6055903434753418,
+   "val_balanced_acc": 0.8343007915567282,
+   "seconds": 14.0
+  },
+  {
+   "epoch": 10,
+   "train_loss": 0.5974833965301514,
+   "val_balanced_acc": 0.8349604221635885,
+   "seconds": 13.8
+  },
+  {
+   "epoch": 11,
+   "train_loss": 0.5923616290092468,
+   "val_balanced_acc": 0.8327176781002639,
+   "seconds": 14.1
+  },
+  {
+   "epoch": 12,
+   "train_loss": 0.5851829051971436,
+   "val_balanced_acc": 0.8358839050131927,
+   "seconds": 14.0
+  },
+  {
+   "epoch": 13,
+   "train_loss": 0.5919333696365356,
+   "val_balanced_acc": 0.837335092348285,
+   "seconds": 13.8
+  },
+  {
+   "epoch": 14,
+   "train_loss": 0.585000216960907,
+   "val_balanced_acc": 0.8277044854881267,
+   "seconds": 14.1
+  },
+  {
+   "epoch": 15,
+   "train_loss": 0.5717284083366394,
+   "val_balanced_acc": 0.8424802110817942,
+   "seconds": 13.9
+  }
+ ],
+ "train_mixed": {
+  "balanced_acc": 0.8502312154179252,
+  "n": 74822,
+  "bounce_class_acc_on_hits": 0.7479885595145813,
+  "by_B": {
+   "0": 0.9852644554011654,
+   "1": 0.8728598604946101,
+   "2": 0.7563165522021297
+  },
+  "hit_recall_by_hit_bounce": {
+   "0": 0.9894996110967073,
+   "1": 0.7974789330733338,
+   "2": 0.522691500524659
+  }
+ },
+ "val_mixed": {
+  "balanced_acc": 0.8424802110817942,
+  "n": 7580,
+  "bounce_class_acc_on_hits": 0.737203166226913,
+  "by_B": {
+   "0": 0.9813432835820896,
+   "1": 0.8564645726807889,
+   "2": 0.7417397167902899
+  },
+  "hit_recall_by_hit_bounce": {
+   "0": 0.9867758186397985,
+   "1": 0.7758053911900066,
+   "2": 0.5036710719530103
+  }
+ },
+ "test": {
+  "balanced_acc": 0.8427939876215738,
+  "n": 11310,
+  "bounce_class_acc_on_hits": 0.7396993810786914,
+  "by_B": {
+   "0": 0.9754935330156569,
+   "1": 0.8453288846520495,
+   "2": 0.7468869731800767
+  },
+  "hit_recall_by_hit_bounce": {
+   "0": 0.9897233201581027,
+   "1": 0.7678236397748592,
+   "2": 0.5146022155085599
+  }
+ },
+ "more_bounces": {
+  "balanced_acc": 0.6618328470911276,
+  "n": 11654,
+  "bounce_class_acc_on_hits": 0.2462673760082375,
+  "by_B": {
+   "3": 0.6827529021558872,
+   "4": 0.6394025604551921
+  },
+  "hit_recall_by_hit_bounce": {
+   "0": 0.9884892086330935,
+   "1": 0.821749795584628,
+   "2": 0.5830013280212484,
+   "3": 0.4377962085308057,
+   "4": 0.43496503496503497
+  }
+ },
+ "new_angles": {
+  "balanced_acc": 0.8427397749598142,
+  "n": 11198,
+  "bounce_class_acc_on_hits": 0.75049115913556,
+  "by_B": {
+   "0": 0.976664116296863,
+   "1": 0.8714580113343637,
+   "2": 0.7445767758400681
+  },
+  "hit_recall_by_hit_bounce": {
+   "0": 0.9860297431275349,
+   "1": 0.8038763267189664,
+   "2": 0.5366859027205276
+  }
+ }
+}
