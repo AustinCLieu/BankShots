@@ -12,7 +12,11 @@ Groups (one change from the baseline per ablation):
   B     train on mixed grid + angled walls (train_mixed / val_mixed)    tag mixed
   D     bounce-point supervision head, both models                      tag auxpts
   E     Fourier features, transformer                                   tag fourier
-  C     C1: transformer 40 epochs (tag long); C2: dim 128, 6 layers, 8 heads, 40 epochs (tag big)
+  C     C1:  transformer, 40 epochs (tag long)
+        C2:  dim 128, 6 layers, 8 heads, 40 epochs, lr 3e-4 (tag big_lr3e4). At the baseline lr 1e-3 this
+             model stayed at chance (0.500) for 3 epochs, so it is trained at 3e-4 instead.
+        C1b: baseline-size transformer, 40 epochs, lr 3e-4 (tag long_lr3e4): the control that separates
+             the effect of size (C2 vs C1b) from the effect of the lower learning rate (C1b vs C1).
   DE    path head + Fourier features together, transformer              tag auxpts_fourier
 
 A run is skipped if its result JSON already exists, so the script can be stopped and restarted.
@@ -27,7 +31,8 @@ ABLATIONS = {   # group: list of (model, tag, extra train.py args, epochs or Non
     "D": [(m, "auxpts", ["--aux-points"], None) for m in ["cnn", "transformer"]],
     "E": [("transformer", "fourier", ["--fourier", "6"], None)],
     "C": [("transformer", "long", [], 40),
-          ("transformer", "big", ["--dim", "128", "--layers", "6", "--heads", "8"], 40)],
+          ("transformer", "long_lr3e4", ["--lr", "3e-4"], 40),
+          ("transformer", "big_lr3e4", ["--dim", "128", "--layers", "6", "--heads", "8", "--lr", "3e-4"], 40)],
     "DE": [("transformer", "auxpts_fourier", ["--aux-points", "--fourier", "6"], None)],
 }
 ORDER = ["base", "A", "B", "D", "E", "C"]          # DE runs only when asked for by name

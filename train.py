@@ -17,6 +17,7 @@ file are exactly the milestone ones):
   --aux-points [--aux-weight]   third head predicting the path vertices (Ablation D)
                                 Loss += aux_weight * masked mean squared distance over valid vertices
   --fourier K                   transformer only: Fourier features of the inputs (Ablation E)
+  --lr LR                       Adam learning rate (default 1e-3)
   --tag NAME                    output results/{model}_{tag}_seed{seed}.json
   --save-model                  write best weights to models/
 
@@ -215,6 +216,7 @@ if __name__ == "__main__":
     ap.add_argument("--aux-points", action="store_true", help="add path-vertex head (Ablation D)")
     ap.add_argument("--aux-weight", type=float, default=5.0)
     ap.add_argument("--fourier", type=int, default=0, help="transformer only: K frequencies (Ablation E)")
+    ap.add_argument("--lr", type=float, default=1e-3, help="Adam learning rate")
     ap.add_argument("--save-model", action="store_true")
     args = ap.parse_args()
     if args.model == "cnn" and (args.fourier or (args.dim, args.layers, args.heads) != (64, 4, 4)):
@@ -237,7 +239,7 @@ if __name__ == "__main__":
     weights = {"hit": 1.0, "bounce": 0.5}
     if aux:
         losses["path"], weights["path"] = masked_path_loss, args.aux_weight
-    model.compile(optimizer=keras.optimizers.Adam(1e-3), loss=losses, loss_weights=weights)
+    model.compile(optimizer=keras.optimizers.Adam(args.lr), loss=losses, loss_weights=weights)
     print(model.name, "params:", model.count_params(), "| run:", name, flush=True)
     tr = make_dataset(data[args.train_split], args.model, shuffle=True, seed=args.seed, aux=aux)
     val = make_dataset(data[args.val_split], args.model)
@@ -266,7 +268,7 @@ if __name__ == "__main__":
         os.makedirs("models", exist_ok=True)
         model.save_weights(f"models/{name}.weights.h5")
     results = {"model": args.model, "seed": args.seed, "tag": args.tag, "params": int(model.count_params()),
-               "train_split": args.train_split, "val_split": args.val_split, "epochs": args.epochs,
+               "train_split": args.train_split, "val_split": args.val_split, "epochs": args.epochs, "lr": args.lr,
                "best_epoch": best_ep, "train_seconds": round(train_seconds, 1),
                "arch": ({"dim": args.dim, "layers": args.layers, "heads": args.heads, "fourier": args.fourier}
                         if args.model == "transformer" else {}),
