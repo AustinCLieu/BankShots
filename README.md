@@ -27,7 +27,8 @@ pip install -r requirements.txt
 ```bash
 python check_sim.py               # 4 hand-checkable physics asserts + figs/sample_paths.png
 python make_data.py               # builds data/*.npz (9 splits, ~1 min; data/ is not in git)
-python run_all.py                 # all training runs, resumable (~4-5 h on a laptop CPU)
+python run_all.py                 # baseline (3 seeds) + every ablation at seed 0: 16 runs, ~4 h on a laptop CPU
+python run_all.py E B D A --seeds 1 2   # seeds 1, 2 for ablations A, B, D, E: 14 runs, ~2.75 h
 python reference_baselines.py     # ignore-bounces reference -> results/reference_line_of_sight.json
 python aggregate.py               # results/summary.{json,csv}: mean, sample std, n per variant
 python fig_task.py                # Fig 1  task and data
@@ -42,6 +43,29 @@ python make_tables.py             # figs/table_main.tex, figs/table_ablations.te
 
 Each figure is written to `figs/` (report size) and `figs/poster/` (poster size), as PDF and 300-dpi PNG.
 `python run_all.py --list` shows which runs are done; `python run_all.py base A` runs only those groups.
+Runs are deterministic for a given seed on one machine, but numbers can differ slightly across machines
+(the milestone runs in `results/milestone/` came from a different laptop).
+
+## Train or load a single model
+
+```bash
+python train.py --help                                  # every option
+python train.py --model transformer --seed 0 --epochs 15 --save-model
+python train.py --model cnn --seed 0 --epochs 12 --save-model
+```
+
+Each run writes `results/<model>_seed<seed>.json` (metrics on every split, per-epoch history) and, with
+`--save-model`, the best weights to `models/<model>_seed<seed>.weights.h5`. To use saved weights:
+
+```python
+from train import build_transformer, load, make_dataset, predict
+model = build_transformer()
+model.load_weights("models/transformer_seed0.weights.h5")
+hit, bounces = predict(model, make_dataset(load("new_angles"), "transformer"))  # 0/1 hit, bounce class (5 = miss)
+```
+
+Use `build_cnn()` and `"cnn"` for the CNN. Ablation models need the same flags they were trained with
+(e.g. `build_transformer(fourier=6)`).
 
 ## Experiments (`run_all.py` groups)
 
