@@ -39,7 +39,7 @@ def main():
         # CNN row
         box(ax, 0.00, 0.62, 0.19, 0.30, "64×64 image,\n4 channels:\nwalls, shooter,\nenemy, firing ray", c, f)
         box(ax, 0.24, 0.62, 0.19, 0.30, "4 × [3×3 conv,\nbatch norm, ReLU,\nmax pool]\n32/64/64/128", c, f)
-        box(ax, 0.48, 0.62, 0.19, 0.30, "flatten (keeps\nposition), concat\ncos θ, sin θ, B/4;\ndense 256-256-128", c, f)
+        box(ax, 0.48, 0.62, 0.19, 0.30, "flatten (keeps\nposition); dense 256;\nconcat cos θ, sin θ,\nB/4; dense 256-128", c, f)
         ax.text(0.35, 0.96, f"CNN (pixels)" + (f", {pc:,} params" if pc else ""), ha="center", color=c,
                 fontsize=fs, fontweight="bold")
         # Transformer row
