@@ -1,0 +1,32 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796353564.073621 4141646 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796353564.840271 4141646 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+E0000 00:00:1796353565.229893 4141646 cuda_platform.cc:57] failed call to cuInit: INTERNAL: CUDA error: Failed call to cuInit: UNKNOWN ERROR (303)
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:50
+
+transformer params: 143943 | run: transformer_b4_seed0
+/home/billgiang/BankShots/.venv/lib/python3.12/site-packages/keras/src/trainers/epoch_iterator.py:74: UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+epoch  1 loss 1.1964 val_bal_acc 0.7145 (19s)
+epoch  2 loss 0.9900 val_bal_acc 0.7403 (14s)
+epoch  3 loss 0.9427 val_bal_acc 0.7578 (14s)
+epoch  4 loss 0.9167 val_bal_acc 0.7604 (14s)
+epoch  5 loss 0.8935 val_bal_acc 0.7717 (14s)
+epoch  6 loss 0.8812 val_bal_acc 0.7683 (14s)
+epoch  7 loss 0.8655 val_bal_acc 0.7711 (14s)
+epoch  8 loss 0.8517 val_bal_acc 0.7668 (14s)
+epoch  9 loss 0.8455 val_bal_acc 0.7676 (14s)
+epoch 10 loss 0.8363 val_bal_acc 0.7636 (14s)
+epoch 11 loss 0.8291 val_bal_acc 0.7740 (14s)
+epoch 12 loss 0.8309 val_bal_acc 0.7792 (14s)
+epoch 13 loss 0.8210 val_bal_acc 0.7781 (14s)
+epoch 14 loss 0.8107 val_bal_acc 0.7848 (14s)
+epoch 15 loss 0.8059 val_bal_acc 0.7829 (14s)
+train_b4 {"balanced_acc": 0.771232339089482, "by_B": {"0": 0.9816849816849818, "1": 0.8593166810221073, "2": 0.7533898305084745, "3": 0.7042842215256009, "4": 0.6645094626930608}}
+val_b4 {"balanced_acc": 0.7848382045929019, "by_B": {"0": 0.9807017543859649, "1": 0.8729689807976366, "2": 0.7468060394889663, "3": 0.7278177458033572, "4": 0.6825842696629214}}
+test {"balanced_acc": 0.8471264367816091, "by_B": {"0": 0.9754935330156569, "1": 0.861534795042898, "2": 0.7423371647509578}}
+more_bounces {"balanced_acc": 0.6927235284022653, "by_B": {"3": 0.7139303482587065, "4": 0.6699857752489331}}
+new_angles {"balanced_acc": 0.8043400607251294, "by_B": {"0": 0.9778117827084927, "1": 0.8232869654817105, "2": 0.6922586133560187}}
+saved results/transformer_b4_seed0.json

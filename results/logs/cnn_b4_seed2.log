@@ -1,0 +1,29 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796369004.904046  805835 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796369005.654333  805835 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+E0000 00:00:1796369006.021653  805835 cuda_platform.cc:57] failed call to cuInit: INTERNAL: CUDA error: Failed call to cuInit: UNKNOWN ERROR (303)
+=== Source Location Trace: === 
+external/xla/xla/stream_executor/cuda/cuda_status.cc:50
+
+cnn params: 756231 | run: cnn_b4_seed2
+/home/billgiang/BankShots/.venv/lib/python3.12/site-packages/keras/src/trainers/epoch_iterator.py:74: UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+epoch  1 loss 1.3398 val_bal_acc 0.5214 (112s)
+epoch  2 loss 1.1537 val_bal_acc 0.6793 (111s)
+epoch  3 loss 1.0334 val_bal_acc 0.7274 (111s)
+epoch  4 loss 0.9576 val_bal_acc 0.7066 (110s)
+epoch  5 loss 0.9002 val_bal_acc 0.7533 (111s)
+epoch  6 loss 0.8605 val_bal_acc 0.7660 (110s)
+epoch  7 loss 0.8310 val_bal_acc 0.7624 (111s)
+epoch  8 loss 0.8052 val_bal_acc 0.7658 (111s)
+epoch  9 loss 0.7808 val_bal_acc 0.7728 (111s)
+epoch 10 loss 0.7654 val_bal_acc 0.7514 (110s)
+epoch 11 loss 0.7425 val_bal_acc 0.7818 (110s)
+epoch 12 loss 0.7250 val_bal_acc 0.7692 (111s)
+train_b4 {"balanced_acc": 0.8071297749869178, "by_B": {"0": 0.9840948525159051, "1": 0.9139391329313811, "2": 0.7971549636803874, "3": 0.7383606176709625, "4": 0.6997498368501196}}
+val_b4 {"balanced_acc": 0.7818371607515657, "by_B": {"0": 0.9719298245614034, "1": 0.8604135893648449, "2": 0.7711962833914053, "3": 0.7188249400479616, "4": 0.6696629213483146}}
+test {"balanced_acc": 0.8424403183023873, "by_B": {"0": 0.9574540503744045, "1": 0.8534318398474738, "2": 0.7504789272030652}}
+more_bounces {"balanced_acc": 0.6977003603912819, "by_B": {"3": 0.7159203980099502, "4": 0.6781650071123755}}
+new_angles {"balanced_acc": 0.7578138953384532, "by_B": {"0": 0.8439173680183627, "1": 0.7805255023183926, "2": 0.6911952360697575}}
+saved results/cnn_b4_seed2.json
