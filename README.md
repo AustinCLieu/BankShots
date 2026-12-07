@@ -91,4 +91,3 @@ Use `build_cnn()` and `"cnn"` for the CNN. Ablation models need the same flags t
 | `aggregate.py`, `make_tables.py`, `fig_*.py`, `figstyle.py` | summary, tables, figures |
 | `results/` | one JSON per run (metrics, per-epoch history, environment); `results/milestone/` holds the milestone runs |
 | `make_report_assets.py`, `milestone_numbers.py`, `fig_paths.py` | milestone figure, table, and numbers |
-| `report/` | final report source |
